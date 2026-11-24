@@ -1,0 +1,31 @@
+*{
+    margin: 0;
+    padding: 2px;
+    font-family: Arial,sans-serif;
+}
+body{
+    background-color:whitesmoke;
+    color: #222222;
+}
+div #top{
+    background-color: #ffffff;
+    padding: 20px;
+    border-bottom: 2px solid #e0ddd7;
+}
+a:link{
+    color: darkblue;
+}
+a:visited{
+    color:purple;
+}
+a:hover{
+    color:palevioletred;
+}
+a:active{
+    color:aqua;
+}
+div h2{
+    margin: 5px;
+    font-size: 28px;
+    border-bottom: gray;
+}
