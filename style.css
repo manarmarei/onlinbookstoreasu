@@ -36,5 +36,22 @@ h3, h4 {
   font-size: 22px;
 }
 
+a:link {
+  color: #6b3e1f;
+  text-decoration: underline;
+}
 
+a:visited {
+  color: #4a2c17;
+}
+
+a:hover {
+  color: #8c2f2b;
+  text-decoration: none;
+  background-color: #e3d2b4;
+}
+
+a:active {
+  color: #c0392b;
+}
 
