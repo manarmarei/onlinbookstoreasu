@@ -4,10 +4,15 @@
 /*Whole page*/
 body {
   background-color: #efe3cc;
-  background-image: url("paper.jpg");
+ 
   background-repeat: repeat;
   color: #2b1b10;
   font-size: 17px;
+  background-image: url("paper.png");
+}
+.center { text-align: center; }
+#p{
+  text-align: center;
 }
 
 /*Headings*/
@@ -18,6 +23,10 @@ h1 {
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 44px;
   font-weight: normal;
+}
+.tagline{
+  text-align: center;
+  color: #5e351b;
 }
 
 h2 {
@@ -35,14 +44,29 @@ h3, h4 {
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: 22px;
 }
-
+td img{
+ display: block;
+ width: 100px;
+ margin: auto;
+}
+table{
+  width: 70%;
+  margin: auto;
+  border-collapse: collapse;
+  border: 2px solid;
+}
+th,td{
+  text-align: center;
+  padding: 8px;
+   border: 2px solid;
+}
 a:link {
-  color: #6b3e1f;
+  color: #531515;
   text-decoration: underline;
 }
 
 a:visited {
-  color: #4a2c17;
+  color: #7f4013;
 }
 
 a:hover {
@@ -52,6 +76,12 @@ a:hover {
 }
 
 a:active {
-  color: #c0392b;
+  color: #110c38;
+}
+
+#footer {
+  background-color: #14352f;
+  background-image: url("images.jpg");
+  background-repeat: repeat-x;
 }
 
