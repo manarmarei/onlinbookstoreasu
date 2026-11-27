@@ -7,12 +7,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1 id="top"> Kitabi - كتابي </h1>
-<p class="tagline">Read more. Wonder more.</p>
+
+
 
 <!-- Navigation menu -->
 <nav>
-<p>
+<p  id="p">
 <a href="index2.html">Home</a> |
 <a href="about.html">About</a> |
 <a href="tools.html" class="current">Tools</a> |
@@ -22,18 +22,44 @@
 <a href="order.html">Order a Book</a>
 </p>
 </nav>
-    <hr>
+
 
     <h2>Find a book, then plan the time to read it</h2>
+    
+<!-- a form with a text box and options for the search bar -->
+<div class="center" style="text-align: center;">
+<form action="index.html" method="get">
+<label for="bk">Search our books:</label>
+<select id="bk" name="Books">
+<option value=""></option>
+<option value="Men in the Sun">Men in the Sun</option>
+<option value="Cities of Salt">Cities of Salt</option>
+<option value="Season of Migration to the North">Season of Migration to the North</option>
+<option value="The Yacoubian Building">The Yacoubian Building</option>
+<option value="Palace Walk">Palace Walk</option>
+<option value="Harry Potter and the Philosopher’s Stone">Harry Potter and the Philosopher’s Stone</option>
+<option value="The Little Prince">The Little Prince</option>
+<option value="Charlotte’s Web">Charlotte’s Web</option>
+<option value="Clean Code">Clean Code</option>
+<option value="Eloquent JavaScript">Eloquent JavaScript</option>
+<option value="Atomic Habits">Atomic Habits</option>
+<option value="Educated">Educated</option>
+<option value="Deep Work">Deep Work</option>
+</select>
+<input type="submit" value="Search" class="button">
+</form>
+</div>
+    <hr >
     <p>Not sure what to read next? Use the tools on this page to find a book that fits you 
-        and to plan how long it will take to finish it. Click on a question to see the answer.</p>
-    <br>
+        and to plan how long it will take to finish it.</p>
+   
     <h3>Find my next book</h3>
-    <p>Two questions, one match</p>
-    <form>
-        <div>
+    <p><strong>  Two questions, one match </strong></p>
+    <br><form>
+        <div class="q">
+            <img src="books.png" alt="books"><br>
             <fieldset>
-                <legend>1. What do you want from your next book?</legend>
+                <legend >1. What do you want from your next book?</legend>
                 <input type="radio" id="r1" name="question1" value="option1">
                 <label for="r1">A story that stays with me</label>
                 <input type="radio" id="r2" name="question1" value="option2">
@@ -43,8 +69,9 @@
                 <input type="radio" id="r4" name="question1" value="option4">
                 <label for="r4">Something to read with a child</label>
             </fieldset>
-        </div>
-        <div>
+        
+        <br>
+       
             <fieldset>
                 <legend>2. How much reading time do you have each day?</legend>
                 <input type="radio" id="rd1" name="question2" value="option1">
@@ -56,18 +83,18 @@
             </fieldset>
         </div>
         <br>
-        <div>
-            <input type="submit" value="Find my book">
+        <div style="text-align: center;">
+            <input type="submit" value="Find my book" >
         </div>
     </form>
     <br>
     <h3>Reading-time calculator</h3>
-    <p>Find out when you will finish a book</p>
+    <p>Find out when you will finish a book :</p>
     <form>
         <div>
             <label for="t1">Number Of pages</label>
             <input type="text" id="t1" name="numOfPages">
-        </div>
+        </div><br>
         <div>
             <label for="op1">Minutes per day</label>
             <select id="op1" name="minPerDay">
@@ -76,7 +103,7 @@
                 <option value="45">45 minutes</option>
                 <option value="60">60 minutes</option>
             </select>
-        </div>
+        </div><br>
          <div>
             <label for="op2">Your reading pace</label>
             <select id="op2" name="readingPace">
@@ -88,11 +115,11 @@
         <br>
         <div>
             <input type="submit" value="Calculate">
-        </div>
+        </div><br>
 
 <!-- Footer -->
 <div id="footer">
-<p>
+<br><p>
 <a href="terms.html">Terms &amp; Conditions</a> |
 <a href="privacy.html">Privacy Policy</a> |
 <a href="returns.html">Return &amp; Refund Policy</a>
@@ -105,7 +132,7 @@ Follow us:
 </p>
 
 <p>&copy; 2026 Kitabi. <br>
-A student project for Web-Based Programming, Applied Science Private University.</p>
+A student project for Web-Based Programming, Applied Science Private University.</p><br>
 </div>
 </body>
 
