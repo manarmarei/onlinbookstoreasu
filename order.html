@@ -9,10 +9,10 @@
 </head>
 <body>
     
-  <p class="tagline">Read more. Wonder more.</p>
+
 
  <p  id="p">
-<a href="index2.html" >Home</a> |
+<a href="index.html" >Home</a> |
 <a href="about.html">About</a> |
 <a href="tools.html">Tools</a> |
 <a href="services.html">Services</a> |
@@ -20,24 +20,148 @@
 <a href="contact.html">Contact</a> |
 <a href="order.html" class="current">Order a Book</a>
 </p>
-    <h2>Order a Book</h2>
-    <p><em>Fill out the form below to order a book.</em></p>
-    <hr>
+    
 
     <form action="order.html" method="post">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" required><br><br>
+        <h2>Order a Book</h2>
+<p>Fill in the form to order. You pay when the book arrives. We deliver Sunday to Thursday.</p>
+<p class="note">This is an HTML form. Checking the form and calculating the total will be added in Phase 2 with JavaScript.</p>
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required><br><br>
+<form>
 
-        <label for="book">Book Title:</label>
-        <input type="text" id="book" name="book" required><br><br>
+<fieldset>
+<legend>1. Your details</legend>
+<p>Full name:<br>
+<input type="text" name="fullname" required></p>
+<p>Email:<br>
+<input type="text" name="email" required></p>
+<p>Mobile number:<br>
+<input type="text" name="phone" required></p>
+<p>City:<br>
+<select name="city" required>
+<option value="">-- Select your city --</option>
+<option value="Amman">Amman</option>
+<option value="Zarqa">Zarqa</option>
+<option value="Irbid">Irbid</option>
+<option value="Aqaba">Aqaba</option>
+<option value="Other">Another city in Jordan</option>
+</select></p>
+</fieldset>
 
-        <label for="quantity">Quantity:</label>
-        <input type="number" id="quantity" name="quantity" min="1" required><br><br>
+<fieldset>
+<legend>2. Your book</legend>
+<p>Book:<br>
+<select name="book" required>
+<option value="">-- Select a book --</option>
+<option value="Men in the Sun">Men in the Sun (6.500 JD)</option>
+<option value="Cities of Salt">Cities of Salt (9.000 JD)</option>
+<option value="Season of Migration to the North">Season of Migration (7.000 JD)</option>
+<option value="The Yacoubian Building">The Yacoubian Building (8.000 JD)</option>
+<option value="Palace Walk">Palace Walk (8.500 JD)</option>
+<option value="Harry Potter and the Philosopher’s Stone">Harry Potter (23.000 JD)</option>
+<option value="The Little Prince">The Little Prince (4.500 JD)</option>
+<option value="Charlotte’s Web">Charlotte’s Web (5.000 JD)</option>
+<option value="Clean Code">Clean Code (24.000 JD)</option>
+<option value="Eloquent JavaScript">Eloquent JavaScript (18.500 JD)</option>
+<option value="Atomic Habits">Atomic Habits (12.000 JD)</option>
+<option value="Educated">Educated (11.000 JD)</option>
+<option value="Deep Work">Deep Work (11.500 JD)</option>
+</select></p>
+<p>Quantity (1 to 10):<br>
+<input type="number" name="qty" min="1" max="10" value="1"></p>
+</fieldset>
 
-        <input type="submit" value="Submit Order">
-    </form>
+<fieldset>
+<legend>3. Delivery and payment</legend>
+<p>Delivery option:<br>
+<input type="radio" name="delivery" value="standard" checked> Standard
+<input type="radio" name="delivery" value="express"> Express (+3.000 JD)</p>
+<p>Payment method:<br>
+<select name="payment">
+<option value="cash">Cash on delivery</option>
+<option value="cliq">CliQ transfer on delivery</option>
+<option value="card">Card on delivery</option>
+</select></p>
+<p>How should we reach you about delivery?<br>
+<input type="checkbox" name="contact" value="sms"> SMS
+<input type="checkbox" name="contact" value="whatsapp"> WhatsApp
+<input type="checkbox" name="contact" value="email"> Email</p>
+</fieldset>
+
+<fieldset>
+<legend>4. Extras</legend>
+<p>Add-ons (optional):<br>
+<input type="checkbox" name="addons" value="gift"> Gift wrapping (+1.500 JD)<br>
+<input type="checkbox" name="addons" value="bookmark"> Bookmark set (+0.750 JD)<br>
+<input type="checkbox" name="addons" value="note"> Handwritten note (+0.500 JD)</p>
+<p><input type="checkbox" name="student" value="yes"> I am a university student (10% off, show your ID at delivery)</p>
+<p>Preferred delivery date (optional):<br>
+<input type="date" name="date"></p>
+<p>Notes for the courier (optional):<br>
+<textarea name="notes" rows="3" cols="28"></textarea></p>
+<p><input type="checkbox" name="terms" value="yes" required> I have read the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and the <a href="returns.html" target="_blank">Return &amp; Refund Policy</a>. I understand I pay on delivery.</p>
+</fieldset>
+
+<p>
+<input type="submit" value="Place order" class="button">
+<input type="reset" value="Clear" class="button">
+</p>
+</form>
+
+<h3>Delivery fees</h3>
+<table border="2">
+<caption>Delivery times and fees (we deliver Sunday to Thursday)</caption>
+<tr>
+<th rowspan="2">City</th>
+<th colspan="2">Delivery time</th>
+<th colspan="2">Fee (JD)</th>
+</tr>
+<tr>
+<th>Standard</th>
+<th>Express</th>
+<th>Standard</th>
+<th>Express</th>
+</tr>
+<tr>
+<td>Amman</td>
+<td>2 to 4 working days</td>
+<td>Next working day</td>
+<td class="price">2.000</td>
+<td class="price">5.000</td>
+</tr>
+<tr>
+<td>Zarqa, Irbid, Aqaba and other cities</td>
+<td>3 to 5 working days</td>
+<td>2 working days</td>
+<td class="price">3.500</td>
+<td class="price">6.500</td>
+</tr>
+</table>
+<p class="note">Standard delivery is free when your order is 25.000 JD or more after discounts.</p>
+
+<hr>
+<!--Back to top-->
+    <div class="backcenter">
+        <a href="#top">Back to top</a>
+    </div>
+
+<!-- Footer -->
+<div id="footer">
+<p>
+<a href="terms.html">Terms &amp; Conditions</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="returns.html">Return &amp; Refund Policy</a>
+</p>
+<p>
+Follow us:
+<a href="https://www.instagram.com/" target="_blank">Instagram</a> |
+<a href="https://wa.me/962790000000" target="_blank">WhatsApp</a> |
+<a href="https://www.facebook.com/" target="_blank">Facebook</a>
+</p>
+
+<p>&copy; 2026 Kitabi. <br>
+A student project for Web-Based Programming, Applied Science Private University.</p>
+</div>
+</p>
 </body>
 </html>
