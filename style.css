@@ -12,7 +12,10 @@ body {
 
  
 }
-
+.backcenter{
+   background-color: #e3d2b4;
+    text-align: center;
+}
 #p{
   text-align:center;
   
