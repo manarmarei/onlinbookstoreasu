@@ -62,6 +62,29 @@ table{
   border-collapse: collapse;
   border: 2px solid;
 }
+
+table {
+width: 100%;
+border-collapse: collapse;
+background-color: #faf6ee;
+border: 1px solid #8c6d46;
+margin-top: 15px;
+}
+
+table td {
+color: brown;
+font-family: sans-serif;
+padding: 14px 16px;
+text-align: left;
+vertical-align: top;
+}
+
+th {
+background-color: #d9c39e;
+color: #2b1d0e;
+font-weight: bold;
+}
+
 .photos td{
   border: none;
 }
