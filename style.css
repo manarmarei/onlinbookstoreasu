@@ -106,3 +106,10 @@ a:active {
 .q{
   text-align: center;
 }
+
+/* ----------navigation menu ---------- */
+p#p {
+  background-color: #d9c19a;
+  text-align: center;
+  font-size: 18px;
+}
