@@ -5,27 +5,56 @@
     <meta charset="UTF-8">
     <title>Kitabi | Services</title>
     <!-- External css-->
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .table2 th{
+            background-color:  rgb(218, 201, 224);
+            color: rgb(1, 1, 1);
+        }
+    </style>
 </head>
 
 <body>
 
-<p id="p">
-<a href="index.html" class="current">Home</a> |
-<a href="about.html">About</a> |
-<a href="tools.html">Tools</a> |
-<a href="services.html">Services</a> |
-<a href="testimonials.html">Testimonials</a> |
-<a href="contact.html">Contact</a> |
-<a href="order.html">Order a Book</a>
-</p>
-<hr>
+    <p id="p">
+        <a href="index.html" class="current">Home</a> |
+        <a href="about.html">About</a> |
+        <a href="tools.html">Tools</a> |
+        <a href="services.html">Services</a> |
+        <a href="testimonials.html">Testimonials</a> |
+        <a href="contact.html">Contact</a> |
+        <a href="order.html">Order a Book</a>
+    </p>
+    <hr>
+      <!-- a form with a text box and options for the search bar -->
+  <div class="center" style="text-align: center;">
+    <form action="index.html" method="get">
+      <label for="bk">Search our books:</label>
+      <select id="bk" name="Books">
+        <option value=""></option>
+        <option value="Men in the Sun">Men in the Sun</option>
+        <option value="Cities of Salt">Cities of Salt</option>
+        <option value="Season of Migration to the North">Season of Migration to the North</option>
+        <option value="The Yacoubian Building">The Yacoubian Building</option>
+        <option value="Palace Walk">Palace Walk</option>
+        <option value="Harry Potter and the Philosopher’s Stone">Harry Potter and the Philosopher’s Stone</option>
+        <option value="The Little Prince">The Little Prince</option>
+        <option value="Charlotte’s Web">Charlotte’s Web</option>
+        <option value="Clean Code">Clean Code</option>
+        <option value="Eloquent JavaScript">Eloquent JavaScript</option>
+        <option value="Atomic Habits">Atomic Habits</option>
+        <option value="Educated">Educated</option>
+        <option value="Deep Work">Deep Work</option>
+      </select>
+      <input type="submit" value="Search" class="button">
+    </form>
+  </div>
     <div>
         <h2>Services</h2>
-        
+
     </div>
-   
-    
+
+
     <div>
         <h3>Our Services :</h3>
         <ul>
@@ -40,48 +69,52 @@
 
     <div>
         <h2>Services Prices:</h2>
-        <table border="2">
-            <tr>
-                <th>Service</th>
-                <th>Details</th>
-                <th>Price JD</th>
-            </tr>
-            <tr>
-                <td>Delivery</td>
-                <td>3 to 5 business days</td>
-                <td>2</td>
-            </tr>
-            <tr>
-                <td>Gift Wrap</td>
-                <td>With a short note</td>
-                <td>1</td>
-            </tr>
+        <table class="table2" border="2">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Details</th>
+                    <th>Price JD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Delivery</td>
+                    <td>3 to 5 business days</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>Gift Wrap</td>
+                    <td>With a short note</td>
+                    <td>1</td>
+                </tr>
+            </tbody>
         </table>
     </div>
-<br> <br> <br>
+    <br> <br> <br>
 
-<!--Back to top-->
+    <!--Back to top-->
     <div class="backcenter">
         <a href="#top">Back to top</a>
     </div>
-    
-   <!-- Footer -->
-<div id="footer">
-<p><br><br>
-<a href="terms.html">Terms &amp; Conditions</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="returns.html">Return &amp; Refund Policy</a>
-</p>
-<p>
-Follow us:
-<a href="https://www.instagram.com/" target="_blank">Instagram</a> |
-<a href="https://wa.me/962790000000" target="_blank">WhatsApp</a> |
-<a href="https://www.facebook.com/" target="_blank">Facebook</a>
-</p>
 
-<p>&copy; 2026 Kitabi. <br>
-A student project for Web-Based Programming, Applied Science Private University.</p>
-</div>
+    <!-- Footer -->
+    <div id="footer">
+        <p><br><br>
+            <a href="terms.html">Terms &amp; Conditions</a> |
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="returns.html">Return &amp; Refund Policy</a>
+        </p>
+        <p>
+            Follow us:
+            <a href="https://www.instagram.com/" target="_blank">Instagram</a> |
+            <a href="https://wa.me/962790000000" target="_blank">WhatsApp</a> |
+            <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+        </p>
+
+        <p>&copy; 2026 Kitabi. <br>
+            A student project for Web-Based Programming, Applied Science Private University.</p>
+    </div>
 </body>
 
 </html>

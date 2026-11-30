@@ -22,10 +22,6 @@
 <a href="order.html">Order a Book</a>
 </p>
 </nav>
-
-
-    <h2>Find a book, then plan the time to read it</h2>
-    
 <!-- a form with a text box and options for the search bar -->
 <div class="center" style="text-align: center;">
 <form action="index.html" method="get">
@@ -49,6 +45,10 @@
 <input type="submit" value="Search" class="button">
 </form>
 </div>
+
+    <h2>Find a book, then plan the time to read it</h2>
+    
+
     <hr >
     <p>Not sure what to read next? Use the tools on this page to find a book that fits you 
         and to plan how long it will take to finish it.</p>
@@ -93,7 +93,7 @@
     <form>
         <div>
             <label for="t1">Number Of pages</label>
-            <input type="text" id="t1" name="numOfPages">
+            <input type="number" min="0" max="300" id="t1" name="numOfPages">
         </div><br>
         <div>
             <label for="op1">Minutes per day</label>

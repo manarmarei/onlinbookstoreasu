@@ -34,14 +34,7 @@
             font-weight: bold;
         }
 
-        h3.heading3 {
-            background-color: #6b3e1f;
-            color: #f8f0df;
-            text-align: center;
-            font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-            font-size: 28px;
-            font-weight: normal;
-        }
+      
 
         div.backcenter {
             background-color: #e3d2b4;
@@ -63,6 +56,29 @@
         <a href="order.html">Order a Book</a>
     </p>
     <hr>
+      <!-- a form with a text box and options for the search bar -->
+  <div class="center" style="text-align: center;">
+    <form action="index.html" method="get">
+      <label for="bk">Search our books:</label>
+      <select id="bk" name="Books">
+        <option value=""></option>
+        <option value="Men in the Sun">Men in the Sun</option>
+        <option value="Cities of Salt">Cities of Salt</option>
+        <option value="Season of Migration to the North">Season of Migration to the North</option>
+        <option value="The Yacoubian Building">The Yacoubian Building</option>
+        <option value="Palace Walk">Palace Walk</option>
+        <option value="Harry Potter and the Philosopher’s Stone">Harry Potter and the Philosopher’s Stone</option>
+        <option value="The Little Prince">The Little Prince</option>
+        <option value="Charlotte’s Web">Charlotte’s Web</option>
+        <option value="Clean Code">Clean Code</option>
+        <option value="Eloquent JavaScript">Eloquent JavaScript</option>
+        <option value="Atomic Habits">Atomic Habits</option>
+        <option value="Educated">Educated</option>
+        <option value="Deep Work">Deep Work</option>
+      </select>
+      <input type="submit" value="Search" class="button">
+    </form>
+  </div>
     <div>
         <h2>Success Stories &amp; Testimonials</h2>
         <h3 id="this h3">What readers say</h3>
@@ -103,10 +119,7 @@
         </tbody>
     </table>
 
-    <h3 style="background-color: rgb(191, 191, 151); color: rgb(42, 18, 18); text-align: center;" >Share Your Own Story</h3>
-    <p>Read something good lately? Tell us which book and what it did for you. We may feature it here.
-        <a href="contact.html"> Write to us.</a>
-    </p>
+  
     <hr>
     <!--Back to top-->
     <div class="backcenter">
