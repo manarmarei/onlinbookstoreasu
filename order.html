@@ -153,9 +153,11 @@ Add-ons (optional):<br>
 <input type="checkbox" id="terms" name="terms" value="yes" required>
 <label for="terms">I have read the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and the <a href="returns.html" target="_blank">Return &amp; Refund Policy</a>. I understand I pay on delivery.</label><br><br>
 </fieldset>
-
 <input type="submit" value="Place order" class="button">
-<input type="reset" value="Clear"
+<input type="reset" value="Clear" onclick="return confirmClearOrder()">
+
+<button type="button" onclick="calculateOrderTotal()">Calculate Total</button>
+<p id="orderSummary"></p>
 </form>
 
 <h3>Delivery fees</h3>
@@ -214,5 +216,6 @@ Follow us:
 A student project for Web-Based Programming, Applied Science Private University.</p>
 </div>
 </p>
+<script src="bookStore.js"></script>
 </body>
 </html>

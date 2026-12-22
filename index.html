@@ -211,6 +211,16 @@
       A student project for Web-Based Programming, Applied Science Private University.</p>
   </div>
 
+  <input type="number" id="bookPrice" step="0.01" placeholder="Price">
+  <input type="number" id="bookQty" min="1" placeholder="Quantity">
+  <button type="button" onclick="updateOrderSummary()">Calculate</button>
+  <p id="orderSummary"></p>
+
+  <button type="button" onclick="confirmClearCart()">Clear Cart</button>
+  <p id="cartStatus"></p>
+
+  <script src="js/bookstore-basic.js"></script>
+
 </body>
 
 </html>
