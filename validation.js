@@ -1,63 +1,92 @@
-// Function to validate all fields in the order form before submission
+// Check the order form before it is submitted
 function validateForm() {
-  // Assume the form is valid at the start
+  // Assume the form is valid
   let isValid = true;
 
-  // Clear previous error messages before checking again
+  // Clear old error messages
   document.getElementById("nameError").innerHTML = "";
   document.getElementById("emailError").innerHTML = "";
   document.getElementById("bookError").innerHTML = "";
   document.getElementById("qtyError").innerHTML = "";
-  document.getElementById("paymentError").innerHTML = "";
-  document.getElementById("extrasError").innerHTML = "";
 
-  // Check if the full name field is empty
-  let name = document.getElementById("customerName").value.trim();
+  // Name must not be empty
+  let name = document.getElementById("name").value.trim();
   if (name === "") {
     document.getElementById("nameError").innerHTML = "Please enter your full name.";
     isValid = false;
   }
 
-  // Check if the email is not empty and contains '@'
+  // Email must contain @
   let email = document.getElementById("email").value.trim();
   if (email === "" || !email.includes("@")) {
     document.getElementById("emailError").innerHTML = "Please enter a valid email address.";
     isValid = false;
   }
 
-  // Check if the user selected a book from the dropdown menu
+  // A book must be selected
   let book = document.getElementById("book").value;
   if (book === "") {
     document.getElementById("bookError").innerHTML = "Please select a book.";
     isValid = false;
   }
 
-  // Check if the quantity is a number between 1 and 20
-  let qty = document.getElementById("quantity").value;
-  if (qty === "" || qty < 1 || qty > 20) {
-    document.getElementById("qtyError").innerHTML = "Quantity must be between 1 and 20.";
+  // Quantity must be from 1 to 10
+  let qty = document.getElementById("qty").value;
+  if (qty === "" || qty < 1 || qty > 10) {
+    document.getElementById("qtyError").innerHTML = "Quantity must be between 1 and 10.";
     isValid = false;
   }
 
-  // Check if one payment method (radio button) is selected
-  let paymentSelected = document.querySelector('input[name="payment"]:checked');
-  if (!paymentSelected) {
-    document.getElementById("paymentError").innerHTML = "Please select a payment method.";
-    isValid = false;
-  }
-
-  // Check if at least one extra option (checkbox) is selected
-  let extrasSelected = document.querySelectorAll('input[name="extras"]:checked');
-  if (extrasSelected.length === 0) {
-    document.getElementById("extrasError").innerHTML = "Please select at least one option.";
-    isValid = false;
-  }
-
-  // Show success message if all inputs are valid
+  // Show success message
   if (isValid) {
     alert("Form validated successfully!");
   }
 
-  // Return false to stop submission if there are any errors
+  // false stops the submission
   return isValid;
+}
+// Calculate the order total
+function calculateOrderTotal() {
+  let summary = document.getElementById("orderSummary");
+  let book = document.getElementById("book");
+  let city = document.getElementById("city").value;
+  let qty = Number(document.getElementById("qty").value);
+
+  // Required choices
+  if (book.value === "" || city === "" || qty < 1 || qty > 10) {
+    summary.innerHTML = "Please choose a city, a book and a quantity (1 to 10).";
+    return;
+  }
+
+  // Get the price from the option text, e.g. (8.500 JD)
+  let text = book.options[book.selectedIndex].text;
+  let total = parseFloat(text.split("(")[1]) * qty;
+
+  // Student discount 10%
+  if (document.getElementById("student").checked) {
+    total = total * 0.9;
+  }
+
+  // Add-ons
+  if (document.getElementById("gift").checked) total += 1.5;
+  if (document.getElementById("bookmark").checked) total += 0.75;
+  if (document.getElementById("note").checked) total += 0.5;
+
+  // Delivery fee (standard is free from 25 JD)
+  if (document.getElementById("express").checked) {
+    total += city === "Amman" ? 5 : 6.5;
+  } else if (total < 25) {
+    total += city === "Amman" ? 2 : 3.5;
+  }
+
+  summary.innerHTML = "Total: " + total.toFixed(3) + " JD";
+}
+// Calculate the days needed to finish a book
+function readingTime() {
+  let pages = document.getElementById("t1").value;
+  let minutes = document.getElementById("op1").value;
+  let speed = { slow: 20, avg: 30, fast: 45 }[document.getElementById("op2").value];
+  document.getElementById("days").innerHTML = pages > 0
+    ? "You will finish in " + Math.ceil(pages / (speed * minutes / 60)) + " days."
+    : "Enter the number of pages.";
 }
