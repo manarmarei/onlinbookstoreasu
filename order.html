@@ -35,7 +35,7 @@
     <hr>
     <!-- a form with a text box and options for the search bar -->
     <div class="center" style="text-align: center;">
-<form onsubmit="validateForm(); return false" novalidate>
+<form action="order.html">
            <label for="bk">Search our books:</label>
             <select id="bk" name="Books">
                 <option value=""></option>
@@ -54,12 +54,12 @@
                 <option value="Educated">Educated</option>
                 <option value="Deep Work">Deep Work</option>
             </select>
-           <input type="button" value="Place order" class="button" onclick="validateForm()">
+           <input type="submit" value="Search" class="button">
         </form>
     </div>
 
 
-<form onsubmit="return validateForm()" novalidate>
+<form onsubmit="validateForm(); return false" novalidate>
 
         <h2>Order a Book</h2>
         <p>Fill in the form to order. You pay when the book arrives. We deliver <b>Sunday to Thursday.</b></p>
@@ -80,13 +80,13 @@
                 <label for="city">City</label><br>
                 <select id="city" name="City" required>
                     <option value="">-- Select your city --</option>
-                    <span id="cityError"></span>
                     <option value="Amman">Amman</option>
                     <option value="Zarqa">Zarqa</option>
                     <option value="Irbid">Irbid</option>
                     <option value="Aqaba">Aqaba</option>
                     <option value="Other">Another city in Jordan</option>
-                </select><br><br>
+                </select>
+                <span id="cityError"></span><br><br>
             </fieldset>
 
             <fieldset>
@@ -136,7 +136,8 @@
                 <input type="checkbox" id="whatsapp" name="contact" value="whatsapp">
                 <label for="whatsapp">WhatsApp</label>
                 <input type="checkbox" id="viaemail" name="contact" value="email">
-                <label for="viaemail">Email</label><br><br>
+                <label for="viaemail">Email</label><br>
+                <span id="contactError"></span><br><br>
             </fieldset>
 
             <fieldset>
@@ -153,7 +154,8 @@
                 <label for="student">I am a university student (10% off, show your ID at delivery)</label><br><br>
 
                 <label for="date">Preferred delivery date (optional):</label><br>
-                <input type="date" id="date" name="date"><br><br>
+                <input type="date" id="date" name="date"><br>
+                <span id="dateError"></span><br><br>
 
                 <label for="notes">Notes for the courier (optional):</label><br>
                 <textarea id="notes" name="notes" rows="3" cols="28"
@@ -163,10 +165,11 @@
                 <input type="checkbox" id="terms" name="terms" value="yes" required>
                 <label for="terms">I have read the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and
                     the <a href="returns.html" target="_blank">Return &amp; Refund Policy</a>. I understand I pay on
-                    delivery.</label><br><br>
+                    delivery.</label><br>
+                <span id="termsError"></span><br><br>
             </fieldset>
             <input type="submit" value="Place order" class="button">
-            <input type="reset" value="Clear" onclick="return confirmClearOrder()">
+            <input type="reset" value="Clear">
 
             <button type="button" onclick="calculateOrderTotal()">Calculate Total</button>
             <p id="orderSummary"></p>
