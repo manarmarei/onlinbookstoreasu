@@ -1,50 +1,64 @@
-// Check the order form before it is submitted
-function validateForm() {
-  // Assume the form is valid
-  let isValid = true;
 
-  // Clear old error messages
-  document.getElementById("nameError").innerHTML = "";
-  document.getElementById("emailError").innerHTML = "";
-  document.getElementById("bookError").innerHTML = "";
-  document.getElementById("qtyError").innerHTML = "";
-
-  // Name must not be empty
-  let name = document.getElementById("name").value.trim();
-  if (name === "") {
-    document.getElementById("nameError").innerHTML = "Please enter your full name.";
-    isValid = false;
-  }
-
-  // Email must contain @
-  let email = document.getElementById("email").value.trim();
-  if (email === "" || !email.includes("@")) {
-    document.getElementById("emailError").innerHTML = "Please enter a valid email address.";
-    isValid = false;
-  }
-
-  // A book must be selected
-  let book = document.getElementById("book").value;
-  if (book === "") {
-    document.getElementById("bookError").innerHTML = "Please select a book.";
-    isValid = false;
-  }
-
-  // Quantity must be from 1 to 10
-  let qty = document.getElementById("qty").value;
-  if (qty === "" || qty < 1 || qty > 10) {
-    document.getElementById("qtyError").innerHTML = "Quantity must be between 1 and 10.";
-    isValid = false;
-  }
-
-  // Show success message
-  if (isValid) {
-    alert("Form validated successfully!");
-  }
-
-  // false stops the submission
-  return isValid;
+function check(id, bad, message) {
+  document.getElementById(id).innerHTML = bad ? message : "";
+  return !bad;
 }
+
+// Validate the form and write the report
+function validateForm() {
+  // Read the values
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let num = document.getElementById("num").value.trim();
+  let city = document.getElementById("city").value;
+  let book = document.getElementById("book").value;
+  let qty = document.getElementById("qty").value;
+  let date = document.getElementById("date").value;
+  let notes = document.getElementById("notes").value.trim();
+  let contacts = document.querySelectorAll('input[name="contact"]:checked');
+  let today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  // Check every field
+  let ok = true;
+  ok = check("nameError", name.length < 3, "Enter your full name.") && ok;
+  ok = check("emailError", email.indexOf("@") === -1, "Enter a valid email.") && ok;
+  ok = check("numError", num.length !== 10 || num.indexOf("07") !== 0 || isNaN(num), "Enter 10 digits starting with 07.") && ok;
+  ok = check("cityError", city === "", "Select your city.") && ok;
+  ok = check("bookError", book === "", "Select a book.") && ok;
+  ok = check("qtyError", qty < 1 || qty > 10 || qty % 1 !== 0, "Quantity must be 1 to 10.") && ok;
+  ok = check("contactError", contacts.length === 0, "Choose at least one.") && ok;
+  ok = check("dateError", date !== "" && new Date(date + "T00:00:00") < today, "Date cannot be in the past.") && ok;
+  ok = check("notesError", notes.length > 100, "Maximum 100 characters.") && ok;
+  ok = check("termsError", !document.getElementById("terms").checked, "You must accept the terms.") && ok;
+
+  let report = document.getElementById("report");
+  report.value = ok ? "" : "Please fix the errors above.";
+
+  // Write the report
+  if (ok) {
+    calculateOrderTotal();
+
+    let ways = "";
+    for (let i = 0; i < contacts.length; i++) ways += contacts[i].value + " ";
+    let addons = "";
+    let boxes = document.querySelectorAll('input[name="addons"]:checked');
+    for (let i = 0; i < boxes.length; i++) addons += boxes[i].value + " ";
+
+    report.value =
+      "Name: " + name + "\nEmail: " + email + "\nMobile: " + num +
+      "\nCity: " + city + "\nBook: " + book + "\nQuantity: " + qty +
+      "\nDelivery: " + document.querySelector('input[name="delivery"]:checked').value +
+      "\nPayment: " + document.getElementById("payment").value +
+      "\nContact by: " + ways + "\nAdd-ons: " + (addons || "none") +
+      "\nStudent: " + (document.getElementById("student").checked ? "yes" : "no") +
+      "\nDate: " + (date || "any") + "\nNotes: " + (notes || "none") +
+      "\n" + document.getElementById("orderSummary").innerHTML;
+  }
+
+  return false; // stay on the page
+}
+
 // Calculate the order total
 function calculateOrderTotal() {
   let summary = document.getElementById("orderSummary");
