@@ -1,106 +1,142 @@
-
-function check(id, bad, message) {
-  document.getElementById(id).innerHTML = bad ? message : "";
-  return !bad;
-}
-
-// Validate the form and write the report
-function validateForm() {
-  // Read the values
-  let name = document.getElementById("name").value.trim();
-  let email = document.getElementById("email").value.trim();
-  let num = document.getElementById("num").value.trim();
-  let city = document.getElementById("city").value;
-  let book = document.getElementById("book").value;
-  let qty = document.getElementById("qty").value;
-  let date = document.getElementById("date").value;
-  let notes = document.getElementById("notes").value.trim();
-  let contacts = document.querySelectorAll('input[name="contact"]:checked');
-  let today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  // Check every field
-  let ok = true;
-  ok = check("nameError", name.length < 3, "Enter your full name.") && ok;
-  ok = check("emailError", email.indexOf("@") === -1, "Enter a valid email.") && ok;
-  ok = check("numError", num.length !== 10 || num.indexOf("07") !== 0 || isNaN(num), "Enter 10 digits starting with 07.") && ok;
-  ok = check("cityError", city === "", "Select your city.") && ok;
-  ok = check("bookError", book === "", "Select a book.") && ok;
-  ok = check("qtyError", qty < 1 || qty > 10 || qty % 1 !== 0, "Quantity must be 1 to 10.") && ok;
-  ok = check("contactError", contacts.length === 0, "Choose at least one.") && ok;
-  ok = check("dateError", date !== "" && new Date(date + "T00:00:00") < today, "Date cannot be in the past.") && ok;
-  ok = check("notesError", notes.length > 100, "Maximum 100 characters.") && ok;
-  ok = check("termsError", !document.getElementById("terms").checked, "You must accept the terms.") && ok;
-
-  let report = document.getElementById("report");
-  report.value = ok ? "" : "Please fix the errors above.";
-
-  // Write the report
-  if (ok) {
-    calculateOrderTotal();
-
-    let ways = "";
-    for (let i = 0; i < contacts.length; i++) ways += contacts[i].value + " ";
-    let addons = "";
-    let boxes = document.querySelectorAll('input[name="addons"]:checked');
-    for (let i = 0; i < boxes.length; i++) addons += boxes[i].value + " ";
-
-    report.value =
-      "Name: " + name + "\nEmail: " + email + "\nMobile: " + num +
-      "\nCity: " + city + "\nBook: " + book + "\nQuantity: " + qty +
-      "\nDelivery: " + document.querySelector('input[name="delivery"]:checked').value +
-      "\nPayment: " + document.getElementById("payment").value +
-      "\nContact by: " + ways + "\nAdd-ons: " + (addons || "none") +
-      "\nStudent: " + (document.getElementById("student").checked ? "yes" : "no") +
-      "\nDate: " + (date || "any") + "\nNotes: " + (notes || "none") +
-      "\n" + document.getElementById("orderSummary").innerHTML;
-  }
-
-  return false; // stay on the page
-}
-
 // Calculate the order total
-function calculateOrderTotal() {
-  let summary = document.getElementById("orderSummary");
-  let book = document.getElementById("book");
-  let city = document.getElementById("city").value;
-  let qty = Number(document.getElementById("qty").value);
+function getTotal() {
+  var book = document.getElementById("book");
+  var city = document.getElementById("city").value;
+  var qty = parseInt(document.getElementById("qty").value);
 
-  // Required choices
-  if (book.value === "" || city === "" || qty < 1 || qty > 10) {
-    summary.innerHTML = "Please choose a city, a book and a quantity (1 to 10).";
-    return;
-  }
+  // The book price is written in brackets, e.g. (8.500 JD)
+  var text = book.options[book.selectedIndex].text;
+  var total = parseFloat(text.split("(")[1]) * qty;
 
-  // Get the price from the option text, e.g. (8.500 JD)
-  let text = book.options[book.selectedIndex].text;
-  let total = parseFloat(text.split("(")[1]) * qty;
-
-  // Student discount 10%
+  // 10% student discount
   if (document.getElementById("student").checked) {
     total = total * 0.9;
   }
 
   // Add-ons
-  if (document.getElementById("gift").checked) total += 1.5;
-  if (document.getElementById("bookmark").checked) total += 0.75;
-  if (document.getElementById("note").checked) total += 0.5;
-
-  // Delivery fee (standard is free from 25 JD)
-  if (document.getElementById("express").checked) {
-    total += city === "Amman" ? 5 : 6.5;
-  } else if (total < 25) {
-    total += city === "Amman" ? 2 : 3.5;
+  if (document.getElementById("gift").checked) {
+    total = total + 1.5;
+  }
+  if (document.getElementById("bookmark").checked) {
+    total = total + 0.75;
+  }
+  if (document.getElementById("note").checked) {
+    total = total + 0.5;
   }
 
-  summary.innerHTML = "Total: " + total.toFixed(3) + " JD";
+  // Delivery (standard is free from 25 JD)
+  if (document.getElementById("express").checked) {
+    if (city == "Amman") {
+      total = total + 5;
+    } else {
+      total = total + 6.5;
+    }
+  } else if (total < 25) {
+    if (city == "Amman") {
+      total = total + 2;
+    } else {
+      total = total + 3.5;
+    }
+  }
+
+  return total;
 }
-// Calculate the days needed to finish a book
+
+// Validate the form before sending
+function validateForm() {
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var num = document.getElementById("num").value.trim();
+  var city = document.getElementById("city").value;
+  var book = document.getElementById("book").value;
+  var qty = document.getElementById("qty").value;
+  var date = document.getElementById("date").value;
+  var notes = document.getElementById("notes").value;
+
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  if (name.length < 3) {
+    alert("Enter your full name.");
+  } else if (email.indexOf("@") == -1) {
+    alert("Enter a valid email.");
+  } else if (num.length != 10 || num.substring(0, 2) != "07" || isNaN(num)) {
+    alert("Enter 10 digits starting with 07.");
+  } else if (city == "") {
+    alert("Select your city.");
+  } else if (book == "") {
+    alert("Select a book.");
+  } else if (qty < 1 || qty > 10 || qty != parseInt(qty)) {
+    alert("Quantity must be 1 to 10.");
+  } else if (!document.getElementById("sms").checked &&
+    !document.getElementById("whatsapp").checked &&
+    !document.getElementById("viaemail").checked) {
+    alert("Choose how we should contact you.");
+  } else if (date != "" && new Date(date) < today) {
+    alert("Date cannot be in the past.");
+  } else if (notes.length > 100) {
+    alert("Notes: maximum 100 characters.");
+  } else if (!document.getElementById("terms").checked) {
+    alert("You must accept the terms.");
+  } else {
+    document.getElementById("result").innerHTML =
+      "Thank you " + name + "!<br>Book: " + book +
+      "<br>Quantity: " + qty +
+      "<br>City: " + city +
+      "<br>Total: " + getTotal().toFixed(3) + " JD";
+  }
+
+  return false; // Stay on the page (no reload)
+}
+
+// How many days you need to finish the book (tools.html)
 function readingTime() {
-  let pages = document.getElementById("t1").value;
-  let minutes = document.getElementById("op1").value;
-  let speed = { slow: 20, avg: 30, fast: 45 }[document.getElementById("op2").value];
-  document.getElementById("days").innerHTML = pages > 0
-    ? "You will finish in " + Math.ceil(pages / (speed * minutes / 60)) + " days."
-    : "Enter the number of pages.";
+  var pages = document.getElementById("t1").value;
+  var minutes = document.getElementById("op1").value;
+  var pace = document.getElementById("op2").value;
+  var speed = 30; // pages per hour
+
+  if (pace == "slow") {
+    speed = 20;
+  } else if (pace == "fast") {
+    speed = 45;
+  }
+
+  if (pages > 0) {
+    var days = Math.ceil(pages / (speed * minutes / 60));
+    document.getElementById("days").innerHTML = "You will finish in " + days + " days.";
+  } else {
+    document.getElementById("days").innerHTML = "Enter the number of pages.";
+  }
+
+  return false;
+}
+// Choose a book from the two answers(tools)
+function findBook() {
+  var quick = document.getElementById("rd1").checked;
+  var medium = document.getElementById("rd2").checked;
+  var hour = document.getElementById("rd3").checked;
+  var books;
+
+  if (document.getElementById("r1").checked) {
+    books = ["Men in the Sun", "Season of Migration to the North", "The Yacoubian Building"];
+  } else if (document.getElementById("r2").checked) {
+    books = ["Deep Work", "Clean Code", "Eloquent JavaScript"];
+  } else if (document.getElementById("r3").checked) {
+    books = ["Atomic Habits", "Atomic Habits", "Educated"];
+  } else if (document.getElementById("r4").checked) {
+    books = ["The Little Prince", "Charlotte's Web", "Harry Potter"];
+  }
+
+  if (books == undefined || (!quick && !medium && !hour)) {
+    alert("Please answer both questions.");
+  } else if (quick) {
+    document.getElementById("match").innerHTML = "Your book: " + books[0];
+  } else if (medium) {
+    document.getElementById("match").innerHTML = "Your book: " + books[1];
+  } else {
+    document.getElementById("match").innerHTML = "Your book: " + books[2];
+  }
+
+  return false;
 }

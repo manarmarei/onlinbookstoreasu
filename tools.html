@@ -1,77 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Kitabi | Tools</title>
     <!-- External css-->
-<link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 
-<!-- Ixternal css-->
-<style>
-     .center {
-      background-color: #e3d2b4;
-      text-align: center;
-    }
-</style>
-<script src="validation.js"></script>
+    <!-- Ixternal css-->
+    <style>
+        .center {
+            background-color: #e3d2b4;
+            text-align: center;
+        }
+    </style>
+
+    <script src="validation.js"></script>
 </head>
+
 <body>
 
 
 
-<!-- Navigation menu -->
-<nav>
-<p  id="p">
-<a href="index.html">Home</a> |
-<a href="about.html">About</a> |
-<a href="tools.html" class="current">Tools</a> |
-<a href="services.html">Services</a> |
-<a href="testimonials.html">Testimonials</a> |
-<a href="contact.html" >Contact</a> |
-<a href="order.html">Order a Book</a>
-</p>
-</nav>
+    <!-- Navigation menu -->
+    <nav>
+        <p id="p">
+            <a href="index.html">Home</a> |
+            <a href="about.html">About</a> |
+            <a href="tools.html" class="current">Tools</a> |
+            <a href="services.html">Services</a> |
+            <a href="testimonials.html">Testimonials</a> |
+            <a href="contact.html">Contact</a> |
+            <a href="order.html">Order a Book</a>
+        </p>
+    </nav>
 
-<hr>
+    <hr>
 
-<!-- a form with a text box and options for the search bar -->
-<div class="center" style="text-align: center;">
-<form action="index.html" method="get">
-<label for="bk">Search our books:</label>
-<select id="bk" name="Books">
-<option value=""></option>
-<option value="Men in the Sun">Men in the Sun</option>
-<option value="Cities of Salt">Cities of Salt</option>
-<option value="Season of Migration to the North">Season of Migration to the North</option>
-<option value="The Yacoubian Building">The Yacoubian Building</option>
-<option value="Palace Walk">Palace Walk</option>
-<option value="Harry Potter and the Philosopher’s Stone">Harry Potter and the Philosopher’s Stone</option>
-<option value="The Little Prince">The Little Prince</option>
-<option value="Charlotte’s Web">Charlotte’s Web</option>
-<option value="Clean Code">Clean Code</option>
-<option value="Eloquent JavaScript">Eloquent JavaScript</option>
-<option value="Atomic Habits">Atomic Habits</option>
-<option value="Educated">Educated</option>
-<option value="Deep Work">Deep Work</option>
-</select>
-<input type="submit" value="Search" class="button">
-</form>
-</div>
+    <!-- a form with a text box and options for the search bar -->
+    <div class="center" style="text-align: center;">
+        <form action="index.html" method="get">
+            <label for="bk">Search our books:</label>
+            <select id="bk" name="Books">
+                <option value=""></option>
+                <option value="Men in the Sun">Men in the Sun</option>
+                <option value="Cities of Salt">Cities of Salt</option>
+                <option value="Season of Migration to the North">Season of Migration to the North</option>
+                <option value="The Yacoubian Building">The Yacoubian Building</option>
+                <option value="Palace Walk">Palace Walk</option>
+                <option value="Harry Potter and the Philosopher’s Stone">Harry Potter and the Philosopher’s Stone
+                </option>
+                <option value="The Little Prince">The Little Prince</option>
+                <option value="Charlotte’s Web">Charlotte’s Web</option>
+                <option value="Clean Code">Clean Code</option>
+                <option value="Eloquent JavaScript">Eloquent JavaScript</option>
+                <option value="Atomic Habits">Atomic Habits</option>
+                <option value="Educated">Educated</option>
+                <option value="Deep Work">Deep Work</option>
+            </select>
+            <input type="submit" value="Search" class="button">
+        </form>
+    </div>
 
     <h2>Find a book, then plan the time to read it</h2>
-    
 
-    <hr >
-    <p>Not sure what to read next? Use the tools on this page to find a book that fits you 
+
+    <hr>
+    <p>Not sure what to read next? Use the tools on this page to find a book that fits you
         and to plan how long it will take to finish it.</p>
-   
+
     <h3>Find my next book</h3>
-    <p><strong>  Two questions, one match </strong></p>
-    <br><form>
+    <p><strong> Two questions, one match </strong></p><br>
+    <form onsubmit="return findBook()">
         <div class="q">
             <img src="books.png" alt="books"><br>
             <fieldset>
-                <legend >1. What do you want from your next book?</legend>
+                <legend>1. What do you want from your next book?</legend>
                 <input type="radio" id="r1" name="question1" value="option1">
                 <label for="r1">A story that stays with me</label>
                 <input type="radio" id="r2" name="question1" value="option2">
@@ -81,9 +85,9 @@
                 <input type="radio" id="r4" name="question1" value="option4">
                 <label for="r4">Something to read with a child</label>
             </fieldset>
-        
-        <br>
-       
+
+            <br>
+
             <fieldset>
                 <legend>2. How much reading time do you have each day?</legend>
                 <input type="radio" id="rd1" name="question2" value="option1">
@@ -96,14 +100,14 @@
         </div>
         <br>
         <div style="text-align: center;">
-
+            <input type="submit" value="Find my book">
         </div>
+        <p id="match" style="text-align: center;"></p>
     </form>
     <br>
     <h3>Reading-time calculator</h3>
     <p>Find out when you will finish a book :</p>
-
-    <form>
+    <form onsubmit="return readingTime()">
         <div>
             <label for="t1">Number Of pages</label>
             <input type="number" min="0" max="300" id="t1" name="numOfPages">
@@ -117,7 +121,7 @@
                 <option value="60">60 minutes</option>
             </select>
         </div><br>
-         <div>
+        <div>
             <label for="op2">Your reading pace</label>
             <select id="op2" name="readingPace">
                 <option value="slow">Slow (20 pages/hour)</option>
@@ -127,45 +131,49 @@
         </div>
         <br>
         <div>
-         <input type="button" value="Calculate" onclick="readingTime()">
-         <p id="days"></p>
-        </div><br>
-    </form>
-        <h2 id="challenge" style="background-color: rgb(191, 191, 151); color: rgb(42, 18, 18); text-align: center;">Activity: The 30-Day Reading Challenge</h2>
-<ol>
-<li>Choose one book from the shelf and write down its page count.</li>
-<li>Decide how many minutes you will read each day, then check the reading time guide.</li>
-<li>Read at the same time every day, such as before bed.</li>
-<li>After each chapter, write one line about what you learned or liked.</li>
-<li>When you finish, choose your next book and start again.</li>
-</ol>
+            <input type="submit" value="Calculate">
+        </div>
+        <p id="days"></p><br>
 
-<h2 id="choose" style="background-color: rgb(191, 191, 151); color: rgb(42, 18, 18); text-align: center;">Helpful Reading Guides</h2>
-<p>Want to read more? Visit our <a href="resource.html">Resources</a> for short guides on choosing a book, a reading plan, and a glossary of book words.</p>
+        <h2 id="challenge" style="background-color: rgb(191, 191, 151); color: rgb(42, 18, 18); text-align: center;">
+            Activity: The 30-Day Reading Challenge</h2>
+        <ol>
+            <li>Choose one book from the shelf and write down its page count.</li>
+            <li>Decide how many minutes you will read each day, then check the reading time guide.</li>
+            <li>Read at the same time every day, such as before bed.</li>
+            <li>After each chapter, write one line about what you learned or liked.</li>
+            <li>When you finish, choose your next book and start again.</li>
+        </ol>
+
+        <h2 id="choose" style="background-color: rgb(191, 191, 151); color: rgb(42, 18, 18); text-align: center;">
+            Helpful Reading Guides</h2>
+        <p>Want to read more? Visit our <a href="resource.html">Resources</a> for short guides on choosing a book, a
+            reading plan, and a glossary of book words.</p>
 
 
-       <!--Back to top-->
-    <div class="backcenter">
-        <a href="#top">Back to top</a>
-    </div>
+        <!--Back to top-->
+        <div class="backcenter">
+            <a href="#top">Back to top</a>
+        </div>
 
-<!-- Footer -->
-<div id="footer">
-<br><p>
-<a href="terms.html">Terms &amp; Conditions</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="returns.html">Return &amp; Refund Policy</a>
-</p>
-<p>
-Follow us:
-<a href="https://www.instagram.com/" target="_blank">Instagram</a> |
-<a href="https://wa.me/962790000000" target="_blank">WhatsApp</a> |
-<a href="https://www.facebook.com/" target="_blank">Facebook</a>
-</p>
+        <!-- Footer -->
+        <div id="footer">
+            <br>
+            <p>
+                <a href="terms.html">Terms &amp; Conditions</a> |
+                <a href="privacy.html">Privacy Policy</a> |
+                <a href="returns.html">Return &amp; Refund Policy</a>
+            </p>
+            <p>
+                Follow us:
+                <a href="https://www.instagram.com/" target="_blank">Instagram</a> |
+                <a href="https://wa.me/962790000000" target="_blank">WhatsApp</a> |
+                <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+            </p>
 
-<p>&copy; 2026 Kitabi. <br>
-A student project for Web-Based Programming, Applied Science Private University.</p><br>
-</div>
+            <p>&copy; 2026 Kitabi. <br>
+                A student project for Web-Based Programming, Applied Science Private University.</p><br>
+        </div>
 </body>
 
 </html>
