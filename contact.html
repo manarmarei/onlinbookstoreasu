@@ -16,6 +16,8 @@
     }
 </style>
 
+<script src="validation.js"></script>
+
 </head>
 
 <body>
@@ -71,9 +73,11 @@
     <form action="#" method="post">
         <label for="name">Full Name:</label><br>
         <input type="text" id="name" name="name" placeholder="Enter your name" required><br><br>
+        <span id="nameError" class="error"></span>
 
         <label for="email">Email Address:</label><br>
         <input type="email" id="email" name="email" placeholder="Enter your email" required><br><br>
+        <span id="emailError" class="error"></span>
 
         <label for="subject">How can we help you?</label><br>
         <select id="subject" name="subject">
@@ -82,13 +86,17 @@
             <option value="support">Request Assistance / Support</option>
             <option value="appointment">Make an Appointment</option>
         </select><br><br>
+        <span id="subjectError" class="error"></span>
 
         <label for="message">Message:</label><br>
         <textarea id="message" name="message" rows="5" cols="40" placeholder="Write your message here..."
             required></textarea><br><br>
+            <span id="messageError" class="error"></span>
 
-        <button type="submit">Send Message</button>
     </form>
+    <button onclick="sendMessage()">Send Message</button>
+    <p id="contactResult"></p>
+
     </section>
  <br> <br>
     <!--Back to top-->

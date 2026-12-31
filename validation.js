@@ -140,3 +140,32 @@ function findBook() {
 
   return false;
 }
+
+// Clear button (order page): empty all the messages
+function clearMessages() {
+  let spans = document.querySelectorAll("span");
+  for (let i = 0; i < spans.length; i++) {
+    spans[i].innerHTML = "";
+  }
+  document.getElementById("orderSummary").innerHTML = "";
+}
+
+// Contact page: check the 4 fields
+function sendMessage() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let subject = document.getElementById("subject").value;
+  let message = document.getElementById("message").value;
+
+  // each one is true if the field is OK
+  let a = check("nameError", name.length < 3, "Enter your name.");
+  let b = check("emailError", !email.includes("@"), "Enter a valid email.");
+  let c = check("subjectError", subject == "", "Choose a topic.");
+  let d = check("messageError", message.length < 10, "Write at least 10 characters.");
+
+  if (a && b && c && d) {
+    document.getElementById("contactResult").innerHTML = "Thank you " + name + "!";
+  } else {
+    document.getElementById("contactResult").innerHTML = "";
+  }
+}
