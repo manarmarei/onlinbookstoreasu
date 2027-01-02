@@ -61,7 +61,7 @@ function validateForm() {
   } else if (email.indexOf("@") == -1) {
     alert("Enter a valid email.");
   } else if (num.length != 10 || num.substring(0, 2) != "07" || isNaN(num)) {
-    alert("Enter 10 digits starting with 07.");
+    alert("Enter a number that has 10 digits starting with 07.");
   } else if (city == "") {
     alert("Select your city.");
   } else if (book == "") {
