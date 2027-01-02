@@ -84,6 +84,7 @@ function validateForm() {
       "<br>Quantity: " + qty +
       "<br>City: " + city +
       "<br>Total: " + getTotal().toFixed(3) + " JD";
+      writeReport();
   }
 
   return false; // Stay on the page (no reload)
@@ -147,7 +148,7 @@ function clearMessages() {
   for (let i = 0; i < spans.length; i++) {
     spans[i].innerHTML = "";
   }
-  document.getElementById("orderSummary").innerHTML = "";
+  document.getElementById("report").value = "";
 }
 
 // Contact page: check the 4 fields
@@ -173,9 +174,10 @@ function sendMessage() {
 // Calculates the price of my order and shows it
 function calculateOrderTotal() {
     if (document.getElementById("book").value == "" || document.getElementById("city").value == "") {
-        document.getElementById("orderSummary").innerHTML = "Choose a city and a book first.";
+        document.getElementById("report").value = "Choose a city and a book first.";
+
     } else {
-        document.getElementById("orderSummery").innerHTML = "Total: " + getTotal() + " JD";
+      document.getElementById("report").value = "Total: " + getTotal() + " JD";
     }
 }
 
