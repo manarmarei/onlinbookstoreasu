@@ -147,7 +147,6 @@ function clearMessages() {
   for (let i = 0; i < spans.length; i++) {
     spans[i].innerHTML = "";
   }
-  document.getElementById("orderSummary").innerHTML = "";
 }
 
 // Contact page: check the 4 fields
