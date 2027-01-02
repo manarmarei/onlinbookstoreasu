@@ -52,43 +52,42 @@ function validateForm() {
   var qty = document.getElementById("qty").value;
   var date = document.getElementById("date").value;
   var notes = document.getElementById("notes").value;
+  var error = document.getElementById("error");
+
+  error.innerHTML = "";
+  document.getElementById("report").value = "";
 
   var today = new Date();
   today.setHours(0, 0, 0, 0);
 
   if (name.length < 3) {
-    alert("Enter your full name.");
+    error.innerHTML = "Enter your full name.";
   } else if (email.indexOf("@") == -1) {
-    alert("Enter a valid email.");
+    error.innerHTML = "Enter a valid email.";
   } else if (num.length != 10 || num.substring(0, 2) != "07" || isNaN(num)) {
-    alert("Enter a number that has 10 digits starting with 07.");
+    error.innerHTML = "Enter a number that has 10 digits starting with 07.";
   } else if (city == "") {
-    alert("Select your city.");
+    error.innerHTML = "Select your city.";
   } else if (book == "") {
-    alert("Select a book.");
+    error.innerHTML = "Select a book.";
   } else if (qty < 1 || qty > 10 || qty != parseInt(qty)) {
-    alert("Quantity must be 1 to 10.");
+    error.innerHTML = "Quantity must be 1 to 10.";
   } else if (!document.getElementById("sms").checked &&
     !document.getElementById("whatsapp").checked &&
     !document.getElementById("viaemail").checked) {
-    alert("Choose how we should contact you.");
+    error.innerHTML = "Choose how we should contact you.";
   } else if (date != "" && new Date(date) < today) {
-    alert("Date cannot be in the past.");
+    error.innerHTML = "Date cannot be in the past.";
   } else if (notes.length > 100) {
-    alert("Notes: maximum 100 characters.");
+    error.innerHTML = "Notes: maximum 100 characters.";
   } else if (!document.getElementById("terms").checked) {
-
-    alert("You must accept the terms.");}
-  else {
+    error.innerHTML = "You must accept the terms.";
+  } else {
     writeReport();
-
   }
-    
-  
 
-  return false; // Stay on the page (no reload)
+  return false;
 }
-
 // How many days you need to finish the book (tools.html)
 function readingTime() {
   var pages = document.getElementById("t1").value;
@@ -121,7 +120,10 @@ function clearMessages() {
   }
   document.getElementById("report").value = "";
 }
-
+function check(id, isWrong, msg) {
+  document.getElementById(id).innerHTML = isWrong ? msg : "";
+  return !isWrong;
+}
 // Contact page: check the 4 fields
 function sendMessage() {
   let name = document.getElementById("name").value;
