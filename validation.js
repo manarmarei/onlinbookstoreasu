@@ -77,9 +77,11 @@ function validateForm() {
   } else if (notes.length > 100) {
     alert("Notes: maximum 100 characters.");
   } else if (!document.getElementById("terms").checked) {
+
     alert("You must accept the terms.");}
   else {
     writeReport();
+
   }
     
   
@@ -167,7 +169,8 @@ function writeReport() {
     let student = "no";
     if (document.getElementById("student").checked) { student = "yes"; }
 
-    document.getElementById("report").value = `Name: ${document.getElementById("name").value}
+    document.getElementById("report").value = 
+    `Name: ${document.getElementById("name").value}
     Email: ${document.getElementById("email").value}
     Mobile: ${document.getElementById("num").value}
     City: ${document.getElementById("city").value}
