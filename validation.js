@@ -175,6 +175,58 @@ function calculateOrderTotal() {
     if (document.getElementById("book").value == "" || document.getElementById("city").value == "") {
         document.getElementById("orderSummary").innerHTML = "Choose a city and a book first.";
     } else {
-        document.getElementById("orderSummary").innerHTML = "Total: " + getTotal().toFixed(3) + " JD";
+        document.getElementById("orderSummery").innerHTML = "Total: " + getTotal() + " JD";
     }
 }
+
+function writeReport() {
+    let contact = "";
+    if (document.getElementById("sms").checked) { contact += "sms "; }
+    if (document.getElementById("whatsapp").checked) { contact += "whatsapp "; }
+    if (document.getElementById("viaemail").checked) { contact += "email "; }
+
+    let addons = "";
+    if (document.getElementById("gift").checked) { addons += "gift "; }
+    if (document.getElementById("bookmark").checked) { addons += "bookmark "; }
+    if (document.getElementById("note").checked) { addons += "note "; }
+
+    let delivery = "standard";
+    if (document.getElementById("express").checked) { delivery = "express"; }
+
+    let student = "no";
+    if (document.getElementById("student").checked) { student = "yes"; }
+
+    document.getElementById("report").value = `Name: ${document.getElementById("name").value}
+    Email: ${document.getElementById("email").value}
+    Mobile: ${document.getElementById("num").value}
+    City: ${document.getElementById("city").value}
+    Book: ${document.getElementById("book").value}
+    Quantity: ${document.getElementById("qty").value}
+    Delivery: ${delivery}
+    Payment: ${document.getElementById("payment").value}
+    Contact by: ${contact}
+    Add-ons: ${addons}
+    Student: ${student}
+    Date: ${document.getElementById("date").value}
+    Notes: ${document.getElementById("notes").value}
+    Total: ${getTotal()} JD`;
+
+//     let lines = [
+//     "Name: " + get("name"),
+//     "Email: " + get("email"),
+//     "Mobile: " + get("num"),
+//     "City: " + get("city"),
+//     "Book: " + get("book"),
+//     "Quantity: " + get("qty"),
+//     "Delivery: " + delivery,
+//     "Payment: " + get("payment"),
+//     "Contact by: " + contact,
+//     "Add-ons: " + addons,
+//     "Student: " + student,
+//     "Date: " + get("date"),
+//     "Notes: " + get("notes"),
+//     "Total: " + getTotal() + " JD"
+//     ];
+
+//     document.getElementById("report").value = lines.join("\n");
+    }
