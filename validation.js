@@ -77,15 +77,12 @@ function validateForm() {
   } else if (notes.length > 100) {
     alert("Notes: maximum 100 characters.");
   } else if (!document.getElementById("terms").checked) {
-    alert("You must accept the terms.");
-  } else {
-    document.getElementById("result").innerHTML =
-      "Thank you " + name + "!<br>Book: " + book +
-      "<br>Quantity: " + qty +
-      "<br>City: " + city +
-      "<br>Total: " + getTotal().toFixed(3) + " JD";
-      writeReport();
+    alert("You must accept the terms.");}
+  else {
+    writeReport();
   }
+    
+  
 
   return false; // Stay on the page (no reload)
 }
@@ -112,35 +109,7 @@ function readingTime() {
 
   return false;
 }
-// Choose a book from the two answers(tools)
-function findBook() {
-  var quick = document.getElementById("rd1").checked;
-  var medium = document.getElementById("rd2").checked;
-  var hour = document.getElementById("rd3").checked;
-  var books;
 
-  if (document.getElementById("r1").checked) {
-    books = ["Men in the Sun", "Season of Migration to the North", "The Yacoubian Building"];
-  } else if (document.getElementById("r2").checked) {
-    books = ["Deep Work", "Clean Code", "Eloquent JavaScript"];
-  } else if (document.getElementById("r3").checked) {
-    books = ["Atomic Habits", "Atomic Habits", "Educated"];
-  } else if (document.getElementById("r4").checked) {
-    books = ["The Little Prince", "Charlotte's Web", "Harry Potter"];
-  }
-
-  if (books == undefined || (!quick && !medium && !hour)) {
-    alert("Please answer both questions.");
-  } else if (quick) {
-    document.getElementById("match").innerHTML = "Your book: " + books[0];
-  } else if (medium) {
-    document.getElementById("match").innerHTML = "Your book: " + books[1];
-  } else {
-    document.getElementById("match").innerHTML = "Your book: " + books[2];
-  }
-
-  return false;
-}
 
 // Clear button (order page): empty all the messages
 function clearMessages() {
@@ -211,7 +180,7 @@ function writeReport() {
     Student: ${student}
     Date: ${document.getElementById("date").value}
     Notes: ${document.getElementById("notes").value}
-    Total: ${getTotal()} JD`;
+    Total: ${getTotal().toFixed(3)} JD`;
 
 //     let lines = [
 //     "Name: " + get("name"),
