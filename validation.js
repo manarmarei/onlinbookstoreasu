@@ -79,11 +79,6 @@ function validateForm() {
   } else if (!document.getElementById("terms").checked) {
     alert("You must accept the terms.");
   } else {
-    document.getElementById("result").innerHTML =
-      "Thank you " + name + "!<br>Book: " + book +
-      "<br>Quantity: " + qty +
-      "<br>City: " + city +
-      "<br>Total: " + getTotal().toFixed(3) + " JD";
       writeReport();
   }
 
@@ -198,7 +193,8 @@ function writeReport() {
     let student = "no";
     if (document.getElementById("student").checked) { student = "yes"; }
 
-    document.getElementById("report").value = `Name: ${document.getElementById("name").value}
+    document.getElementById("report").value = 
+    `Name: ${document.getElementById("name").value}
     Email: ${document.getElementById("email").value}
     Mobile: ${document.getElementById("num").value}
     City: ${document.getElementById("city").value}
