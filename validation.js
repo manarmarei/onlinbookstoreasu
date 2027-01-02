@@ -191,22 +191,4 @@ function writeReport() {
     Notes: ${document.getElementById("notes").value}
     Total: ${getTotal().toFixed(3)} JD`;
 
-//     let lines = [
-//     "Name: " + get("name"),
-//     "Email: " + get("email"),
-//     "Mobile: " + get("num"),
-//     "City: " + get("city"),
-//     "Book: " + get("book"),
-//     "Quantity: " + get("qty"),
-//     "Delivery: " + delivery,
-//     "Payment: " + get("payment"),
-//     "Contact by: " + contact,
-//     "Add-ons: " + addons,
-//     "Student: " + student,
-//     "Date: " + get("date"),
-//     "Notes: " + get("notes"),
-//     "Total: " + getTotal() + " JD"
-//     ];
-
-//     document.getElementById("report").value = lines.join("\n");
-    }
+ }
