@@ -115,7 +115,6 @@ function readingTime() {
   return false;
 }
 
-
 // Clear button (order page): empty all the messages
 function clearMessages() {
   let spans = document.querySelectorAll("span");
@@ -147,17 +146,6 @@ function sendMessage() {
     document.getElementById("contactResult").innerHTML = "";
   }
 }
-
-// Calculates the price of my order and shows it
-function calculateOrderTotal() {
-    if (document.getElementById("book").value == "" || document.getElementById("city").value == "") {
-        document.getElementById("report").value = "Choose a city and a book first.";
-
-    } else {
-      document.getElementById("report").value = "Total: " + getTotal() + " JD";
-    }
-}
-
 function writeReport() {
     let contact = "";
     if (document.getElementById("sms").checked) { contact += "sms "; }
