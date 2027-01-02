@@ -147,6 +147,7 @@ function clearMessages() {
   for (let i = 0; i < spans.length; i++) {
     spans[i].innerHTML = "";
   }
+  document.getElementById("orderSummary").innerHTML = "";
 }
 
 // Contact page: check the 4 fields
@@ -167,4 +168,13 @@ function sendMessage() {
   } else {
     document.getElementById("contactResult").innerHTML = "";
   }
+}
+
+// Calculates the price of my order and shows it
+function calculateOrderTotal() {
+    if (document.getElementById("book").value == "" || document.getElementById("city").value == "") {
+        document.getElementById("orderSummary").innerHTML = "Choose a city and a book first.";
+    } else {
+        document.getElementById("orderSummary").innerHTML = "Total: " + getTotal().toFixed(3) + " JD";
+    }
 }
