@@ -155,15 +155,15 @@
             <label for="terms">I have read the <a href="terms.html" target="_blank">Terms &amp; Conditions</a> and the
                 <a href="returns.html" target="_blank">Return &amp; Refund Policy</a>. I understand I pay on
                 delivery.</label><br><br>
-        </fieldset>
-
-        <input type="submit" value="Place order" class="button" onmouseover="this.style.color='red'" >
-        <!-- <input type="reset" value="Clear" onmouseover="this.style.color='blue'" onmouseout="this.style.color=''">
-    </form> -->
-    <input type="reset" value="Clear" onclick="clearMessages()" onmouseover="this.style.color='blue'" >
-    <textarea id="report" rows="16" cols="45"></textarea>
+                
+      <textarea id="report" rows="16" cols="45" readonly></textarea>
+<br>
+<input type="submit" value="Place order">
+<input type="reset" value="Clear" onclick="clearMessages()">
 
     <p id="result"></p>
+
+        </fieldset>
 
     <h3>Delivery fees</h3>
     <table border="2">
