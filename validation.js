@@ -85,9 +85,13 @@ function validateForm() {
   } else {
     writeReport();
   }
+if (error.innerHTML != "") {     
+    alert(error.innerHTML);
+  }
 
   return false;
 }
+ 
 // How many days you need to finish the book (tools.html)
 function readingTime() {
   var pages = document.getElementById("t1").value;
